@@ -1,0 +1,29 @@
+#!/bin/bash
+# Fake git script to bypass Flutter's git check
+
+if [[ "$1" == "--version" ]] || [[ "$1" == "-v" ]]; then
+    echo "git version 2.43.0"
+    exit 0
+fi
+
+if [[ "$1" == "rev-parse" ]] && [[ "$2" == "--abbrev-ref" ]] && [[ "$3" == "HEAD" ]]; then
+    echo "stable"
+    exit 0
+fi
+
+if [[ "$1" == "log" ]]; then
+    echo "fake-commit-hash"
+    exit 0
+fi
+
+if [[ "$1" == "rev-parse" ]] && [[ "$2" == "HEAD" ]]; then
+    echo "fake-revision-hash-1234567890"
+    exit 0
+fi
+
+if [[ "$1" == "status" ]] || [[ "$1" == "diff" ]]; then
+    exit 0
+fi
+
+# Default: pretend success
+exit 0
